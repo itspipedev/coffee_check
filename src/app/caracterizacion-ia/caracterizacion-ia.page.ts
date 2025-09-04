@@ -78,10 +78,13 @@ export class CaracterizacionIaPage implements OnInit {
       console.log('🟡 [INIT] Iniciando carga del modelo IA...');
       console.log('🟡 [INIT] URL del modelo:', modelURL);
       console.log('🟡 [INIT] URL de metadata:', metadataURL);
+      console.log('🟡 [INIT] tmImage disponible:', typeof tmImage);
 
       this.model = await tmImage.load(modelURL, metadataURL);
       this.maxPredictions = this.model.getTotalClasses();
       console.log('✅ [INIT] Modelo cargado correctamente. Total de clases:', this.maxPredictions);
+      console.log('✅ [INIT] Tipo de modelo:', typeof this.model);
+      console.log('✅ [INIT] Métodos del modelo:', Object.getOwnPropertyNames(this.model));
       console.log('✅ [INIT] Mapeo de clases disponible:', Object.keys(this.classToIdMapping));
       
     } catch (error) {
@@ -106,6 +109,7 @@ export class CaracterizacionIaPage implements OnInit {
       
       if (this.photos.length > 0) {
         console.log('🟡 [CAMERA] Iniciando predicción de la foto más reciente...');
+        console.log('🟡 [CAMERA] Estado del modelo antes de predicción:', this.model ? 'CARGADO' : 'NO CARGADO');
         await this.predictPhoto(this.photos[0]);
       } else {
         console.error('❌ [CAMERA] No hay fotos disponibles para predicción');
