@@ -72,8 +72,8 @@ export class CaracterizacionIaPage implements OnInit {
       console.log('✅ [INIT] Fotos cargadas:', this.photos.length, 'fotos');
 
       // Usar rutas absolutas desde assets
-      const modelURL = 'assets/modelos/model.json';
-      const metadataURL = 'assets/modelos/metadata.json';
+      const modelURL = 'assets/model/model.json';
+      const metadataURL = 'assets/model/metadata.json';
 
       console.log('🟡 [INIT] Iniciando carga del modelo IA...');
       console.log('🟡 [INIT] URL del modelo:', modelURL);

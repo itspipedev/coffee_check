@@ -60,8 +60,8 @@ export class MenuPage implements OnInit {
     await this.photoService.loadSaved();
     this.photos = this.photoService.photos;
 
-    const modelURL = '../../assets/modelos/model.json';
-    const metadataURL = '../../assets/modelos/metadata.json';
+    const modelURL = 'assets/model/model.json';
+    const metadataURL = 'assets/model/metadata.json';
 
     this.model = await tmImage.load(modelURL, metadataURL);
     this.maxPredictions = this.model.getTotalClasses();

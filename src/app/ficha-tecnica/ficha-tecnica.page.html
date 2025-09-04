@@ -24,7 +24,7 @@
       </div>
     </h1>
 
-    <swiper-container [loop]="true" [pagination]="false">
+    <swiper-container [loop]="item.imgs && item.imgs.length >= 2" [pagination]="false">
 
       <swiper-slide class="swiper-slide-custom" *ngFor="let img of item.imgs">
         <img src="../../assets/images/data/{{item.id}}/{{img}}" alt="Machine Image 1">

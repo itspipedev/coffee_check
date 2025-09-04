@@ -4,7 +4,7 @@
 Coffee Check App es una aplicación móvil/web desarrollada con Ionic Angular que utiliza inteligencia artificial (Teachable Machine de Google) para detectar enfermedades y deficiencias en plantas de café mediante el análisis de imágenes de las hojas.
 
 ## Estado Actual del Proyecto
-- **Estado**: ✅ Funcional y listo para usar en Replit
+- **Estado**: ✅ Funcional, optimizado y listo para exportación Git
 - **Última modificación**: 2025-09-04
 - **Framework**: Ionic Angular v8 con Angular v17
 - **Modelo de IA**: Teachable Machine Image Model con 6 clases de detección
@@ -27,10 +27,11 @@ El modelo puede detectar las siguientes condiciones en hojas de café:
 - **Puerto**: 5000 (configurado para Replit)
 
 ### Modelo de IA
-- **Ubicación**: `src/assets/modelos/`
+- **Ubicación**: `src/assets/model/`
 - **Archivos**: model.json, metadata.json, weights.bin
 - **Tamaño de imagen**: 224x224 píxeles
 - **Umbral de confianza**: 70% (configurado para evitar falsos positivos)
+- **Mapeo automático**: Clases del modelo → IDs en data.json
 
 ### Funcionalidades Principales
 1. **Captura de imagen**: Uso de Capacitor Camera API
@@ -39,14 +40,15 @@ El modelo puede detectar las siguientes condiciones en hojas de café:
 4. **Manejo de errores**: Respuesta "la imagen del error 404" para imágenes no reconocidas
 5. **Navegación**: Redirección automática a ficha técnica de la enfermedad detectada
 
-## Cambios Recientes Implementados
-- ✅ Corregida la ruta de carga del modelo (ahora usa paths absolutos)
-- ✅ Implementado redimensionamiento automático de imágenes a 224x224px
-- ✅ Agregado umbral de confianza del 70% para evitar falsos positivos
-- ✅ Implementado manejo de errores con mensaje "la imagen del error 404"
-- ✅ Configurado Angular para funcionar correctamente en Replit (allowedHosts, disableHostCheck)
-- ✅ Deshabilitado Angular Analytics para evitar prompts interactivos
-- ✅ Instalado TensorFlow.js como dependencia
+## Cambios Recientes Implementados (2025-09-04)
+- ✅ **Modelo actualizado**: Cambiada ubicación de assets/modelos/ a assets/model/
+- ✅ **Mapeo perfecto**: Sincronización exacta entre metadata.json y data.json
+- ✅ **Swiper optimizado**: Loop dinámico que se desactiva cuando hay < 2 imágenes
+- ✅ **Manejo de estados**: this.load correctamente gestionado para carga/error
+- ✅ **Umbral de confianza**: 70% implementado correctamente
+- ✅ **Redimensionamiento**: Imágenes automáticamente a 224x224px
+- ✅ **Navegación inteligente**: Mapeo automático de clases a IDs
+- ✅ **Proyecto optimizado**: Listo para exportación y deployment local
 
 ## Configuración de Desarrollo
 
