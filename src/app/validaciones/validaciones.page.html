@@ -1,0 +1,79 @@
+<ion-content [fullscreen]="true">
+  <!-- 
+  <ion-header [translucent]="false" class="ion-no-border">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-button>
+          <ion-icon class="icon-back" name="chevron-back-outline">
+          </ion-icon>
+        </ion-button>
+      </ion-buttons>
+
+      <ion-title class="ion-text-center" style="margin-left: -55px;">
+        Validaciones
+      </ion-title>
+
+    </ion-toolbar>
+  </ion-header> -->
+  <swiper-container #swiperRef class="container-swiper" [pagination]="true">
+    <swiper-slide class="swiper-slide-custom">
+
+      <div class="container-image">
+        <img src="../../assets/images/img/slide1.png" alt="" srcset="">
+      </div>
+
+      <div class="container-title">
+        <h1>Modelo IA</h1>
+      </div>
+
+
+      <ion-card class="ion-text-center ion-padding card-text-container">
+        <!-- <ion-card class="ion-padding"> -->
+        El modelo de IA integrado en la aplicación es una estructura de <b>Redes Neuronales Convolucionales y Recurrentes</b>,
+        implementadas con
+        <b>TensorFlow, JS y Python</b>, a traves del entorno <b>Jupyter</b>, para identificar equipos con alta precisión.
+        <!-- </ion-card> -->
+        <!-- <ion-card class="ion-padding">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni minima itaque ex
+        </ion-card>
+        <ion-card class="ion-padding">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni minima itaque ex
+        </ion-card> -->
+      </ion-card>
+
+      <div class="ion-padding container-button" >
+        <ion-button expand="block" shape="round" (click)="slideTo()">
+          Continuar
+          <ion-icon name="chevron-forward-sharp"></ion-icon>
+        </ion-button>
+      </div>
+
+    </swiper-slide>
+    <swiper-slide class="swiper-slide-custom">
+
+      <div class="container-image">
+        <img src="../../assets/images/img/slide2.png" alt="" srcset="">
+      </div>
+
+      <div class="container-title">
+        <h1>Aplicación Movil</h1>
+      </div>
+
+
+      <ion-card class="ion-text-center ion-padding card-text-container">
+        La aplicación se desarrolló en distintas tecnologías para su diseño e interfaz UI como <b>Ionic y Angular</b>, junto con librerías y dependencias de <b>Capacitor</b> para la adaptación del modelo de Inteligencia Artifical. 
+      </ion-card>
+
+      <div class="ion-padding container-button">
+        <ion-button expand="block" shape="round" (click)="goMenu()">
+          Inicio 
+          
+        </ion-button>
+      </div>
+
+    </swiper-slide>
+
+
+  </swiper-container>
+
+</ion-content>

@@ -1,0 +1,54 @@
+.container-swiper {
+    height: 100vh;
+}
+
+.swiper-slide-custom {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    align-items: center;
+    // justify-content: space-evenly;
+}
+
+.container-image {
+    margin: 50px 0px 30px 0px;
+    height: 40%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container-image img {
+    border-radius: 20px;
+    height: 100%;
+    width: 100%;
+}
+
+.container-button {
+    margin-top: 15px;
+}
+
+.container-button ion-button {
+    --background: #305810;
+    /* Fondo del botón */
+    --background-activated: rgb(63, 125, 15);
+    /* Fondo cuando el botón está presionado */
+    --background-focused: rgb(63, 125, 15);
+    /* Fondo cuando el botón está enfocado */
+    --background-hover: rgb(63, 125, 15);
+    /* Fondo cuando el botón está en hover */
+    --background-pressed: rgb(63, 125, 15);
+    /* Fondo cuando el botón está presionado */
+    --ripple-color: rgb(63, 125, 15);
+    /* Color del efecto ripple */
+    height: 50px;
+}
+
+.container-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 95%;
+    color: #c51624;
+    // border-bottom: 1px solid gray;
+}

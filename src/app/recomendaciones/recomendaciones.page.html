@@ -1,0 +1,67 @@
+<ion-header [translucent]="true">
+
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon class="icon-back" name="chevron-back-outline">
+        </ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <h3 style="color: rgb(93, 93, 93);">Indicaciones <ion-icon name="search-outline" style="color: rgb(93, 93, 93);"></ion-icon></h3>
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ul class="recommendation-list">
+    <div class="recommendation-container">
+      <li>
+        <h3>
+          <ion-icon name="grid-outline"></ion-icon>
+          Contenido
+        </h3>
+        <p>La aplicación contiene 4 enfermedades y 2 deficiencias relacionados con el cultivo del café.</p>
+      </li>
+    </div>
+    <div class="recommendation-container">
+      <li>
+        <h3>
+          <ion-icon name="sparkles-outline"></ion-icon>
+          Resultados
+        </h3>
+        <p>Para obtener mejores resultados, tomar la fotografía precisa de la hoja del arból.</p>
+      </li>
+    </div>
+    <div class="recommendation-container">
+      <li>
+        <h3>
+          <ion-icon name="camera-outline"></ion-icon>
+          Caracterizar
+        </h3>
+        <p>Para mayor probablidad de predicción al momento de caracterizar, tener en cuenta la iluminación y enfoque de la
+          fotografía.</p>
+      </li>
+    </div>
+    <div class="recommendation-container">
+      <li>
+        <h3>
+          <ion-icon name="eye-outline"></ion-icon>
+          Reconocimiento
+        </h3>
+        <p>La aplicación solo reconoce registros previamente cargados en el modelo IA que fue implementado.</p>
+      </li>
+    </div>
+    <div class="recommendation-container">
+      <li>
+        <h3>
+          <ion-icon name="folder-open-outline"></ion-icon>
+          Fichas técnicas
+        </h3>
+        <p>La aplicación tiene un apartado de "Registros" donde está cada una de las fichas técnicas de las enfermeades
+          y deficiencias disponibles.</p>
+      </li>
+    </div>
+  </ul>
+</ion-content>

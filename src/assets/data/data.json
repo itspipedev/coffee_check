@@ -1,0 +1,63 @@
+[
+  {
+    "id": "Enfermedad_Antracnosis",
+    "name": "Antracnosis del Café",
+    "cientific": "(Colletotrichum spp.)",
+    "type": "Enfermedad",
+    "sintomas": "Lesiones necróticas en hojas, ramas y frutos...",
+    "control": "Eliminación de residuos vegetales, fungicidas...",
+    "referencia": "Batista, D. S. et al. (2015)...",
+    "image": "img1.jpg",
+    "imgs": ["img1.jpg", "img2.jpg"]
+  },
+  {
+    "id": "Enfermedad_ManchadeHierro",
+    "name": "Mancha de Hierro",
+    "cientific": "(Cercospora coffeicola)",
+    "type": "Enfermedad",
+    "sintomas": "Las hojas afectadas presentan pequeñas manchas...",
+    "control": "Rotación de cultivos, manejo de sombra y fungicidas...",
+    "referencia": "Perfecto, I. et al. (2015)...",
+    "image": "img1.jpg",
+    "imgs": ["img1.jpg", "img2.jpg"]
+  },
+  {
+    "id": "Enfermedad_Roya",
+    "name": "Roya de Café",
+    "cientific": "(Hemileia vastatrix)",
+    "type": "Enfermedad",
+    "sintomas": "Esta enfermedad se manifiesta a través de manchas amarillas en las hojas que eventualmente se vuelven rojizas...",
+    "control": "Uso de fungicidas como el óxido de cobre...",
+    "referencia": "Avelino, J. et al. (2006)...",
+    "image": "img1.jpg",
+    "imgs": ["img1.jpg", "img2.jpg"]
+  },
+  {
+    "id": "Enfermedad_OjodeGallo",
+    "name": "Ojo de Gallo del Café",
+    "cientific": "(Mycena citricolor)",
+    "type": "Enfermedad",
+    "sintomas": "Se caracteriza por manchas circulares marrón oscuro...",
+    "control": "Mantener sombra 30-40%, control de malezas...",
+    "image": "img1.jpg",
+    "imgs": ["img1.jpg", "img2.jpg"]
+  },
+  {
+    "id": "Deficiencia_Azufre",
+    "name": "Deficiencia de Azufre-S",
+    "sintomas": "Amarillamiento uniforme de las hojas nuevas...",
+    "control": "Conservación del suelo, aplicación de abonos orgánicos...",
+    "referencia": "Fondo Nacional del Café. (2017)...",
+    "image": "img1.jpg",
+    "imgs": ["img1.jpg", "img2.jpg"]
+  },
+  {
+    "id": "Deficiencia_Potasio",
+    "name": "Deficiencia de Potasio-K",
+    "sintomas": "Necrosis en la punta y bordes de hojas viejas...",
+    "control": "Aplicación de abonos ricos en potasio, monitoreo de suelo...",
+    "referencia": "Fondo Nacional del Café. (2017)...",
+    "image": "img1.jpg",
+    "imgs": ["img1.jpg", "img2.jpg"]
+  }
+]

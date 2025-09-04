@@ -1,0 +1,138 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon class="icon-back" name="chevron-back-outline">
+        </ion-icon>
+      </ion-button>
+    </ion-buttons>
+
+    <ion-title *ngIf="load">
+      {{item.name}}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="load" [fullscreen]="true">
+
+  <div class="image-container">
+    <h1 class="title-image">
+      {{item.name}}
+      <div class="title-cientific-name">
+        {{item?.cientific}}
+      </div>
+    </h1>
+
+    <swiper-container [loop]="true" [pagination]="false">
+
+      <swiper-slide class="swiper-slide-custom" *ngFor="let img of item.imgs">
+        <img src="../../assets/images/data/{{item.id}}/{{img}}" alt="Machine Image 1">
+      </swiper-slide>
+      <!-- 
+      <swiper-slide class="swiper-slide-custom">
+        <img src="../../assets/images/roya.jpeg" alt="Image 1">
+      </swiper-slide>
+
+      <swiper-slide class="swiper-slide-custom">
+        <img src="../../assets/images/roya.png" alt="Image 1">
+      </swiper-slide> -->
+
+    </swiper-container>
+  </div>
+
+  <div class="content-container">
+
+    <!-- <div class="d-title">
+      <ion-text class="name-data">
+        Roya café
+        <p class="name-subtitle">
+          Enfermedad del cultivo de café.
+        </p>
+      </ion-text>
+    </div> -->
+
+    <!-- <p class="text-center">
+      <ion-button size="small" fill="outline" class="bg-red mr-1">
+        <ion-text class="text-badge">
+          {{item.type}}
+        </ion-text>
+      </ion-button>
+
+      <ion-button size="small" fill="outline" class="bg-red mr-1">
+        <ion-text class="text-badge">
+          {{item.type}}
+        </ion-text>
+      </ion-button>
+
+      <ion-button size="small" fill="outline" class="bg-red">
+        <ion-text class="text-badge">
+          {{item.type}}
+        </ion-text>
+      </ion-button>
+
+    </p> -->
+
+
+    <div class="d-description mt-2">
+      <ion-text class="name-description">
+        Sintomas
+      </ion-text>
+
+      <ion-text class="ion-text-justify">
+        <p>
+          {{item.sintomas}}
+        </p>
+      </ion-text>
+    </div>
+
+    <div class="d-description mt-2">
+      <ion-text class="name-description">
+        Control
+      </ion-text>
+
+      <ion-text class="ion-text-justify">
+        <p>{{item.control}}</p>
+      </ion-text>
+    </div>
+
+    <div class="d-description d-description-no-padding mt-2" *ngIf="item.referencia">
+      <ion-text class="name-description text-dark-reference">
+        Referencia
+      </ion-text>
+
+      <ion-text class="referencia-text">
+        <p>{{item.referencia}}</p>
+      </ion-text>
+    </div>
+
+  </div>
+
+  <ion-footer class="">
+    <ion-toolbar class="ion-text-center">
+      <img class="m-2 ion-padding-top" src="../../assets/icon/tecnoparque.png" alt="logo-tecnoparque" width="150">
+      <p style="font-size: 12px;">Coffee Check © 2024</p>
+    </ion-toolbar>
+  </ion-footer>
+</ion-content>
+
+<ion-content [fullscreen]="true" *ngIf="!load">
+  <div class="error-container">
+    <img src="../../assets/icon/404.jpeg" alt="Error 404" class="error-image">
+    <h1 class="error-title">ERROR</h1>
+    <p class="error-subtitle">No fue posible reconocer el item capturado</p>
+    <hr>
+    <p class="error-recomendation">Para obtener resultados óptimos, asegúrese de
+      enfocar de forma precisa la hoja antes de realizar la captura.</p>
+  </div>
+  <ion-button class="reintentar" (click)="navigateMenu()">
+    Reintentar
+  </ion-button>
+
+  <ion-footer class="" style="position: absolute; bottom: 0;">
+    <ion-toolbar class="ion-text-center">
+      <img class="m-2 ion-padding-top" src="../../assets/icon/tecnoparque.png" alt="logo-tecnoparque" width="150">
+      <p style="font-size: 12px;">Coffee Check © 2024</p>
+    </ion-toolbar>
+  </ion-footer>
+</ion-content>
