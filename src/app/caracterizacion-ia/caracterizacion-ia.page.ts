@@ -27,6 +27,16 @@ export class CaracterizacionIaPage implements OnInit {
   private maxPredictions: number = 0;
 
   data: any[] = [];
+  
+  // Mapeo entre las clases del modelo de Teachable Machine y los IDs de los datos JSON
+  private classToIdMapping: { [key: string]: string } = {
+    'Antracnosis': 'Enfermedad_Antracnosis',
+    'Mancha de Hierro': 'Enfermedad_ManchadeHierro',
+    'Roya': 'Enfermedad_Roya',
+    'Ojo de Gallo': 'Enfermedad_OjodeGallo',
+    'Deficiencia de Azufre': 'Deficiencia_Azufre',
+    'Deficiencia de Potasio': 'Deficiencia_Potasio'
+  };
 
   constructor(
     public photoService: PhotoService,
@@ -95,39 +105,68 @@ export class CaracterizacionIaPage implements OnInit {
       // Dibujar la imagen redimensionada en el canvas
       ctx.drawImage(image, 0, 0, 224, 224);
       
+      console.log('🔍 Iniciando predicción con el modelo...');
+      
       // Realizar la predicción
       const predictions: Prediction[] = await this.model.predict(canvas);
-      console.log('Predicciones:', predictions);
+      console.log('📊 Predicciones obtenidas:', predictions);
 
       // Encontrar la predicción con mayor probabilidad
       const highestPrediction = predictions.reduce((prev: Prediction, current: Prediction) => 
         (prev.probability > current.probability) ? prev : current
       );
 
-      // Definir un umbral de confianza mínimo (por ejemplo, 70%)
+      console.log('🎯 Predicción con mayor probabilidad:', {
+        clase: highestPrediction.className,
+        confianza: (highestPrediction.probability * 100).toFixed(2) + '%'
+      });
+
+      // Definir un umbral de confianza mínimo (70%)
       const confidenceThreshold = 0.7;
       
       if (highestPrediction.probability < confidenceThreshold) {
         // Si la confianza es baja, mostrar imagen de error 404
-        console.log('Imagen no reconocida, mostrando error 404');
+        console.log('❌ Confianza insuficiente (' + (highestPrediction.probability * 100).toFixed(2) + '% < 70%). Mostrando error 404');
         this.prediction = { 
-          className: 'la imagen del error 404', 
-          probability: 0 
+          className: 'No fue posible reconocer el ítem capturado', 
+          probability: highestPrediction.probability 
         };
         this.isModalOpen = true;
       } else {
-        this.prediction = highestPrediction;
-        console.log('Clase detectada:', highestPrediction.className, 'Confianza:', highestPrediction.probability);
+        // Mapear la clase del modelo al ID correcto en los datos JSON
+        const mappedId = this.classToIdMapping[highestPrediction.className];
         
-        // Navegar a la ficha técnica solo si la predicción es confiable
-        this.router.navigate(['/ficha-tecnica', highestPrediction.className], { queryParams: { cam: true } });
+        if (!mappedId) {
+          console.log('⚠️ Clase no encontrada en el mapeo:', highestPrediction.className);
+          console.log('📝 Clases disponibles:', Object.keys(this.classToIdMapping));
+          this.prediction = { 
+            className: 'No fue posible reconocer el ítem capturado', 
+            probability: highestPrediction.probability 
+          };
+          this.isModalOpen = true;
+          return;
+        }
+
+        this.prediction = highestPrediction;
+        console.log('✅ Clase detectada exitosamente:', {
+          claseOriginal: highestPrediction.className,
+          idMapeado: mappedId,
+          confianza: (highestPrediction.probability * 100).toFixed(2) + '%'
+        });
+        
+        // Navegar a la ficha técnica usando el ID correcto
+        this.router.navigate(['/ficha-tecnica', mappedId], { queryParams: { cam: true } });
       }
 
     } catch (error) {
-      console.error('Error loading image or making prediction:', error);
+      console.error('💥 Error en la predicción:', {
+        mensaje: error instanceof Error ? error.message : 'Error desconocido',
+        detalles: error
+      });
+      
       // En caso de error, mostrar mensaje de error 404
       this.prediction = { 
-        className: 'la imagen del error 404', 
+        className: 'Error al procesar la imagen. Por favor intenta de nuevo.', 
         probability: 0 
       };
       this.isModalOpen = true;
