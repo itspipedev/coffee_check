@@ -51,46 +51,107 @@ export class CaracterizacionIaPage implements OnInit {
   }
 
   async ngOnInit() {
-    // Cargar data del JSON
-    this.http.get<any[]>('assets/data/data.json').subscribe((responseData) => {
-      this.data = responseData;
-    });
-
-    await this.photoService.loadSaved();
-    this.photos = this.photoService.photos;
-
-    // Usar rutas absolutas desde assets
-    const modelURL = 'assets/modelos/model.json';
-    const metadataURL = 'assets/modelos/metadata.json';
-
+    console.log('🟡 [INIT] Iniciando ngOnInit...');
+    
     try {
+      // Cargar data del JSON
+      console.log('🟡 [INIT] Cargando datos JSON...');
+      this.http.get<any[]>('assets/data/data.json').subscribe({
+        next: (responseData) => {
+          this.data = responseData;
+          console.log('✅ [INIT] Datos JSON cargados exitosamente:', this.data.length, 'elementos');
+        },
+        error: (error) => {
+          console.error('❌ [INIT] Error cargando datos JSON:', error);
+        }
+      });
+
+      console.log('🟡 [INIT] Cargando fotos guardadas...');
+      await this.photoService.loadSaved();
+      this.photos = this.photoService.photos;
+      console.log('✅ [INIT] Fotos cargadas:', this.photos.length, 'fotos');
+
+      // Usar rutas absolutas desde assets
+      const modelURL = 'assets/modelos/model.json';
+      const metadataURL = 'assets/modelos/metadata.json';
+
+      console.log('🟡 [INIT] Iniciando carga del modelo IA...');
+      console.log('🟡 [INIT] URL del modelo:', modelURL);
+      console.log('🟡 [INIT] URL de metadata:', metadataURL);
+
       this.model = await tmImage.load(modelURL, metadataURL);
       this.maxPredictions = this.model.getTotalClasses();
-      console.log('Modelo cargado correctamente. Total de clases:', this.maxPredictions);
+      console.log('✅ [INIT] Modelo cargado correctamente. Total de clases:', this.maxPredictions);
+      console.log('✅ [INIT] Mapeo de clases disponible:', Object.keys(this.classToIdMapping));
+      
     } catch (error) {
-      console.error('Error cargando el modelo:', error);
+      console.error('❌ [INIT] Error crítico en ngOnInit:', {
+        mensaje: error instanceof Error ? error.message : 'Error desconocido',
+        stack: error instanceof Error ? error.stack : null,
+        detalles: error
+      });
     }
+    
+    console.log('✅ [INIT] ngOnInit completado');
   }
 
   async addPhotoToGallery() {
-    await this.photoService.addNewToGallery();
-    await this.predictPhoto(this.photos[0]);
+    console.log('🟡 [CAMERA] Iniciando proceso de captura de foto...');
+    
+    try {
+      console.log('🟡 [CAMERA] Llamando al servicio de foto...');
+      await this.photoService.addNewToGallery();
+      console.log('✅ [CAMERA] Foto capturada exitosamente');
+      console.log('🟡 [CAMERA] Total de fotos después de captura:', this.photos.length);
+      
+      if (this.photos.length > 0) {
+        console.log('🟡 [CAMERA] Iniciando predicción de la foto más reciente...');
+        await this.predictPhoto(this.photos[0]);
+      } else {
+        console.error('❌ [CAMERA] No hay fotos disponibles para predicción');
+      }
+      
+    } catch (error) {
+      console.error('❌ [CAMERA] Error en addPhotoToGallery:', {
+        mensaje: error instanceof Error ? error.message : 'Error desconocido',
+        stack: error instanceof Error ? error.stack : null,
+        detalles: error
+      });
+    }
   }
 
   async predictPhoto(photo: Photo) {
+    console.log('🟡 [PREDICT] Iniciando predictPhoto...');
+    console.log('🟡 [PREDICT] Foto recibida:', {
+      webPath: photo.webPath,
+      filePath: photo.filePath,
+      webViewPath: photo.webViewPath
+    });
+
     if (!this.model) {
-      console.error('Modelo no cargado');
+      console.error('❌ [PREDICT] Modelo no cargado - abortando predicción');
       return;
     }
+    console.log('✅ [PREDICT] Modelo disponible, continuando...');
 
+    console.log('🟡 [PREDICT] Creando elemento Image...');
     const image = new Image();
     image.crossOrigin = 'anonymous';
     
+    console.log('🟡 [PREDICT] Configurando promesa de carga de imagen...');
     const loadImage = new Promise<void>((resolve, reject) => {
-      image.onload = () => resolve();
-      image.onerror = (e) => reject(e);
+      image.onload = () => {
+        console.log('✅ [PREDICT] Imagen cargada exitosamente');
+        console.log('🟡 [PREDICT] Dimensiones de la imagen:', image.width + 'x' + image.height);
+        resolve();
+      };
+      image.onerror = (e) => {
+        console.error('❌ [PREDICT] Error cargando imagen:', e);
+        reject(e);
+      };
     });
 
+    console.log('🟡 [PREDICT] Estableciendo src de la imagen:', photo.webViewPath);
     image.src = photo.webViewPath;
 
     try {
@@ -134,11 +195,12 @@ export class CaracterizacionIaPage implements OnInit {
         this.isModalOpen = true;
       } else {
         // Mapear la clase del modelo al ID correcto en los datos JSON
+        console.log('🟡 [PREDICT] Buscando mapeo para clase:', highestPrediction.className);
         const mappedId = this.classToIdMapping[highestPrediction.className];
         
         if (!mappedId) {
-          console.log('⚠️ Clase no encontrada en el mapeo:', highestPrediction.className);
-          console.log('📝 Clases disponibles:', Object.keys(this.classToIdMapping));
+          console.log('⚠️ [PREDICT] Clase no encontrada en el mapeo:', highestPrediction.className);
+          console.log('📝 [PREDICT] Clases disponibles:', Object.keys(this.classToIdMapping));
           this.prediction = { 
             className: 'No fue posible reconocer el ítem capturado', 
             probability: highestPrediction.probability 
@@ -148,14 +210,26 @@ export class CaracterizacionIaPage implements OnInit {
         }
 
         this.prediction = highestPrediction;
-        console.log('✅ Clase detectada exitosamente:', {
+        console.log('✅ [PREDICT] Clase detectada exitosamente:', {
           claseOriginal: highestPrediction.className,
           idMapeado: mappedId,
           confianza: (highestPrediction.probability * 100).toFixed(2) + '%'
         });
         
+        console.log('🟡 [PREDICT] Intentando navegar a ficha técnica...');
+        console.log('🟡 [PREDICT] Ruta destino: /ficha-tecnica/' + mappedId);
+        console.log('🟡 [PREDICT] Parámetros de consulta: { cam: true }');
+        
         // Navegar a la ficha técnica usando el ID correcto
-        this.router.navigate(['/ficha-tecnica', mappedId], { queryParams: { cam: true } });
+        try {
+          await this.router.navigate(['/ficha-tecnica', mappedId], { queryParams: { cam: true } });
+          console.log('✅ [PREDICT] Navegación exitosa');
+        } catch (navigationError) {
+          console.error('❌ [PREDICT] Error en navegación:', {
+            error: navigationError,
+            ruta: '/ficha-tecnica/' + mappedId
+          });
+        }
       }
 
     } catch (error) {

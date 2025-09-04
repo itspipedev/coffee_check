@@ -28,35 +28,67 @@ export class FichaTecnicaPage implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.http.get<any[]>('assets/data/data.json').subscribe((responseData) => {
-      this.data = responseData;
+    console.log('🟡 [FICHA] Iniciando ngOnInit de FichaTecnicaPage...');
+    
+    console.log('🟡 [FICHA] Cargando datos JSON...');
+    this.http.get<any[]>('assets/data/data.json').subscribe({
+      next: (responseData) => {
+        console.log('✅ [FICHA] Datos JSON cargados:', responseData.length, 'elementos');
+        this.data = responseData;
 
-      this.route.paramMap.subscribe(params => {
-        let id = params.get('id');
-        // Ahora puedes usar el id
-        console.log('ID:', id);
-        this.item = this.data.find((item: { id: string; }) => item.id === id);
+        console.log('🟡 [FICHA] Suscribiendo a paramMap...');
+        this.route.paramMap.subscribe(params => {
+          let id = params.get('id');
+          console.log('🟡 [FICHA] ID recibido en la ruta:', id);
+          
+          if (id) {
+            console.log('🟡 [FICHA] Buscando item con ID:', id);
+            this.item = this.data.find((item: { id: string; }) => item.id === id);
+            
+            if (this.item) {
+              console.log('✅ [FICHA] Item encontrado:', {
+                id: this.item.id,
+                name: this.item.name,
+                type: this.item.type
+              });
+              this.load = true;
+            } else {
+              console.error('❌ [FICHA] Item NO encontrado para ID:', id);
+              console.log('🟡 [FICHA] IDs disponibles en datos:', this.data.map(item => item.id));
+              this.load = false;
+            }
+          } else {
+            console.error('❌ [FICHA] No se recibió ID en la ruta');
+            this.load = false;
+          }
+        });
 
-        if (this.item) {
-          this.load = true;
-        } else {
-          this.load = false;
-        }
+        console.log('🟡 [FICHA] Suscribiendo a queryParams...');
+        // Obtener parametro para saber si viene de la camara
+        this.route.queryParams.subscribe(params => {
+          let cam = params['cam']
+          console.log('🟡 [FICHA] Parámetro cam recibido:', cam);
 
-      });
+          if (cam) {
+            this.cam = true;
+            console.log('✅ [FICHA] Marcado como viniendo de cámara');
+          }
+        })
 
-      // Obtener parametro para saber si viene de la camara
-      this.route.queryParams.subscribe(params => {
-        let cam = params['cam']
-        console.log('CAM PARAMA: ', cam);
-
-        if (cam) {
-          this.cam = true
-        }
-      })
-
-      console.log('DATA: ', this.data);
-      console.log('DATA ITEM: ', this.item);
+        console.log('✅ [FICHA] Configuración completada');
+        console.log('🟡 [FICHA] Estado final:', {
+          totalDatos: this.data.length,
+          itemCargado: this.load,
+          desdeCamara: this.cam,
+          item: this.item ? this.item.id : 'ninguno'
+        });
+      },
+      error: (error) => {
+        console.error('❌ [FICHA] Error cargando datos JSON:', {
+          mensaje: error.message,
+          detalles: error
+        });
+      }
     });
   }
 
